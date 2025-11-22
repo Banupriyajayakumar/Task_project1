@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+<head>
+
+  <title>HLS Player with Logo & Top Marquee</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    .video-container {
+      position: relative;
+      width: 640px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    #video {
+      width: 100%;
+      display: block;
+    }
+    #logo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 100px;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+    #marquee-text {
+      position: absolute;
+      top: 10px;
+      left: 100%;
+      white-space: nowrap;
+      color: yellow;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px black;
+      pointer-events: none;
+      animation: marquee 10s linear infinite;
+    }
+    @keyframes marquee {
+      0% { left: 100%; }
+      100% { left: -100%; }
+    }
+  </style>
+</head>
+<body>
+<center>
+  <br><h2>My Livestream</h2>
+  <div class="video-container">
+    <video id="video" controls autoplay></video>
+    <img id="logo" src="/static/hls/logo.png" alt="Logo">
+    <div id="marquee-text">Pandas Live - Latest Updates About Pandas Streaming Now!</div>
+  </div>
+
+  <script>
+    const video = document.getElementById('video');
+    const videoSrc = '/static/hls/stream.m3u8';
+
+    if (Hls.isSupported()) {
+      const hls = new Hls();
+      hls.loadSource(videoSrc);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play();
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = videoSrc;
+      video.addEventListener('loadedmetadata', function() {
+        video.play();
+      });
+    }
+  </script>
+</center>
+</body>
+</html>
